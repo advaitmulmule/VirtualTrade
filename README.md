@@ -1,128 +1,136 @@
-# VirtualTrade: Stock Trading Simulator (Gamified with Quizzes and AI Chatbot)
+# 📈 VirtualTrade — Stock Market Simulator
 
-This project is a **virtual stock trading simulator** designed to help users simulate stock market trading in a gamified environment. Users can practice their trading skills without risking real money, take quizzes to enhance their learning, and interact with an AI-powered chatbot for assistance and market insights.
-
-## Table of Contents
-
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Installation](#installation)
-- [Frontend Features](#frontend-features)
-- [Backend Features](#backend-features)
-- [Future Enhancements](#future-enhancements)
-
-## Features
-
-1. **Paper Trading Simulation**:
-   - Buy and sell stocks with virtual money.
-   - Real-time market data using the Alpha Vantage API.
-   - Track stock performance with a dashboard.
-
-2. **Gamified Quizzes**:
-   - Take quizzes related to stock market concepts.
-   - Earn virtual currency for correct answers to use in paper trading.
-
-3. **AI Chatbot**:
-   - An AI-powered chatbot helps users with trading tips and stock information.
-   - Real-time responses to user queries about stock performance and financial terms.
-
-4. **Leaderboard**:
-   - Displays top users based on quiz scores and virtual portfolio performance.
-
-5. **User Authentication**:
-   - Secure user login and signup using JWT authentication.
-   - Users can track their own trading history and quiz performance.
-
-## Tech Stack
-
-### Frontend:
-- **React.js** with **MUI (Material UI)** for UI components.
-- **React Router** for navigation.
-- **Axios** for API calls.
-
-### Backend:
-- **Node.js** with **Express.js** for building REST APIs.
-- **MongoDB** with **Mongoose** for database management.
-- **Alpha Vantage API** for fetching real-time stock data.
-- **JWT (JSON Web Tokens)** for secure user authentication.
-
-### Additional Tools:
-- **AI Chatbot**: Integrated using a custom AI model or a third-party service.
-- **Quizzes**: Gamified quiz functionality implemented using custom algorithms.
-- **Deployment**: Deployed on platforms like Heroku or AWS.
-
-## Installation
-
-### Prerequisites:
-- Node.js
-- MongoDB
-- Alpha Vantage API Key (obtainable from [Alpha Vantage](https://www.alphavantage.co))
-
-### Steps:
-
-1. Clone the repository:
-   ```
-   git clone https://github.com/advaitmulmule/VirtualTrade.git
-   ```
-
-2. Install dependencies for both frontend and backend:
-   ```
-   cd backend
-   npm install
-   cd ../frontend
-   npm install
-   ```
-
-3. Set up environment variables in the backend (`.env` file):
-   ```
-   MONGO_URI=<Your MongoDB Connection String>
-   JWT_SECRET=<Your Secret Key>
-   ALPHA_VANTAGE_API_KEY=<Your Alpha Vantage API Key>
-   ```
-
-4. Run the backend:
-   ```
-   cd backend
-   npm start
-   ```
-
-5. Run the frontend:
-   ```
-   cd frontend
-   npm start
-   ```
-
-## Frontend Features
-
-- **Ticker Search**: A search component that allows users to search for stock tickers.
-- **Trading Dashboard**: Displays stock details, transactions, and performance.
-- **Quizzes**: Allows users to take quizzes on stock market concepts.
-- **Chatbot**: An interactive chatbot that provides answers related to stocks and trading.
-- **Leaderboard**: Displays top traders and quiz performers.
-
-## Backend Features
-
-- **User Authentication**: Secure signup and login using JWT tokens.
-- **Stock Transactions**: Manage buy/sell transactions for stocks.
-- **Quiz System**: Gamified quizzes with real-time scoring.
-- **AI Chatbot**: Interactive chatbot to assist with stock trading questions.
-
-## Future Enhancements
-
-1. **Portfolio Management**:
-   - Allow users to see detailed portfolio analytics and profit/loss reports.
-
-2. **Live Data Integration**:
-   - Implement real-time stock data updates using WebSockets or other live data streams.
-
-3. **Social Features**:
-   - Add a social feed where users can share their trades, quizzes, and strategies.
-
-4. **AI-Powered Recommendations**:
-   - Enhance the chatbot with AI-based stock recommendations based on market trends and user preferences.
+A full-stack MERN application that lets users practice stock trading with virtual currency in a risk-free, gamified environment. Built with real-time market data, interactive quizzes, and an AI-powered assistant.
 
 ---
 
-This project is aimed at helping users learn and practice stock trading in a fun, educational way. 
+## ✨ Highlights
+
+- **Zero-Risk Trading** — Buy & sell stocks using virtual funds with live market prices
+- **Gamified Learning** — Earn virtual currency by completing stock market quizzes
+- **AI Assistant** — Get trading tips, stock insights, and financial term explanations via chatbot
+- **Competitive Leaderboard** — Compete with other users based on portfolio performance & quiz scores
+- **Secure Auth** — JWT-based authentication with password recovery flow
 
 ---
+
+## 🏗 Architecture
+
+```
+VirtualTrade/
+├── client/                    # React.js Frontend
+│   ├── src/
+│   │   ├── components/        # Reusable UI (Charts, ChatBot, Ticker Search, Modals)
+│   │   ├── pages/             # Route-level views (Dashboard, Portfolio, Trade, Quiz)
+│   │   ├── api/               # API service layer (auth, stocks, transactions, quiz)
+│   │   ├── redux/             # State management (user, sidebar, dark mode)
+│   │   └── utils/             # Helpers (date formatting, stock data processing)
+│   └── public/                # Static assets
+│
+└── server/                    # Express.js Backend
+    ├── controllers/           # Route handlers (auth, portfolio, quiz, transactions)
+    ├── models/                # Mongoose schemas (User, Transaction)
+    ├── routes/                # API route definitions
+    ├── middleware/             # JWT auth middleware
+    ├── service/               # Business logic layer
+    └── config/                # Database connection
+```
+
+---
+
+## 🛠 Tech Stack
+
+| Layer | Technologies |
+|-------|-------------|
+| **Frontend** | React.js, Material UI (MUI), Redux, React Router, Axios |
+| **Backend** | Node.js, Express.js, Mongoose |
+| **Database** | MongoDB |
+| **Market Data** | Alpha Vantage API (real-time stock prices & OHLCV) |
+| **Auth** | JWT (JSON Web Tokens), bcrypt |
+| **AI** | Integrated chatbot for trading assistance |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js (v16+)
+- MongoDB instance (local or Atlas)
+- [Alpha Vantage API Key](https://www.alphavantage.co/support/#api-key) (free tier available)
+
+### Setup
+
+```bash
+# Clone the repository
+git clone https://github.com/advaitmulmule/VirtualTrade.git
+cd VirtualTrade
+
+# Install server dependencies
+cd server && npm install
+
+# Install client dependencies
+cd ../client && npm install
+```
+
+### Environment Configuration
+
+Create `server/.env`:
+```env
+MONGO_URI=<your-mongodb-connection-string>
+JWT_SECRET=<your-jwt-secret>
+ALPHA_VANTAGE_API_KEY=<your-api-key>
+```
+
+### Run the Application
+
+```bash
+# Terminal 1 — Start backend
+cd server && npm start
+
+# Terminal 2 — Start frontend
+cd client && npm start
+```
+
+---
+
+## 📱 Core Features
+
+### Trading Engine
+- Search any stock ticker with autocomplete
+- View candlestick charts with OHLCV data
+- Execute buy/sell orders with virtual balance
+- Full transaction history with timestamps
+
+### Portfolio Dashboard
+- Real-time portfolio valuation
+- Stock allocation breakdown (pie chart)
+- Performance tracking with bar charts
+- Profit/Loss analytics per holding
+
+### Quiz & Rewards System
+- Multiple-choice quizzes on market concepts
+- Earn virtual currency for correct answers
+- Mini leaderboard showing top performers
+- Progressive difficulty levels
+
+### AI Trading Assistant
+- Natural language chat interface
+- Stock information lookups
+- Financial term explanations
+- Trading strategy suggestions
+
+---
+
+## 🔮 Roadmap
+
+- [ ] WebSocket integration for live price streaming
+- [ ] Detailed P&L reports with exportable CSV
+- [ ] Social feed — share trades and strategies
+- [ ] AI-powered stock recommendations based on market trends
+- [ ] Mobile-responsive PWA support
+
+---
+
+## 📄 License
+
+This project is for educational purposes — designed to help users learn stock trading fundamentals in a practical, hands-on environment.
